@@ -7,7 +7,7 @@ Snowball Battle Royale の開発フェーズ一覧。各フェーズは GitHub I
 | 1 | [#10](https://github.com/global-tech-bridge/snowball-battle-royale/issues/10) | プロジェクトセットアップ（Unity 初期化・asmdef・ロガー） | 完了 |
 | 2 | [#11](https://github.com/global-tech-bridge/snowball-battle-royale/issues/11) | プレイヤーコントローラー（FPS 移動・視点・スタミナ） | 完了 |
 | 3 | [#12](https://github.com/global-tech-bridge/snowball-battle-royale/issues/12) | ワールド・地形（バイオーム・小屋・掘削システム） | 完了 |
-| 4 | [#13](https://github.com/global-tech-bridge/snowball-battle-royale/issues/13) | 戦闘・雪玉（投擲・当たり判定・雪壁構築） | 未着手 |
+| 4 | [#13](https://github.com/global-tech-bridge/snowball-battle-royale/issues/13) | 戦闘・雪玉（投擲・当たり判定・雪壁構築） | 完了 |
 | 5 | [#14](https://github.com/global-tech-bridge/snowball-battle-royale/issues/14) | 悴み（Cold）システム | 未着手 |
 | 6 | [#15](https://github.com/global-tech-bridge/snowball-battle-royale/issues/15) | インベントリ・アイテム（8 スロット・9 種） | 未着手 |
 | 7 | [#16](https://github.com/global-tech-bridge/snowball-battle-royale/issues/16) | AI Bot（99 体 FSM・戦闘・建築・16 ポーズ） | 未着手 |
@@ -53,6 +53,12 @@ DeepSnow ×3 / FrozenLake ×2 と背景の Plain。樹木 1100 本・岩 250 個
 `Snowball` プレハブ + ObjectPool、`SnowballThrower`（Player / Bot 共用）。
 物理は重力 9.8 / 初速 50 m/s / 寿命 3 秒。`IDamageable` 経由でダメージ適用
 （ボディアーマー時 -50%）。Q キーで雪壁構築（雪玉 3 個消費、3×1.5×0.8m、OBB 判定）。
+
+左クリックで投擲、Q で雪壁。悴み 25% 以上で投擲がばらつく。雪玉は掘った雪から作られる。
+的用の `DummyBot` で被弾・撃破を確認できる（Phase 7 で本物の Bot に置き換え）。
+
+詳細は [docs/gameplay-systems.md](gameplay-systems.md) Section 3。
+検証用シーンは `Assets/_Project/Scenes/Sandbox_Combat.unity`。
 
 ## Phase 5: 悴み（Cold）システム
 

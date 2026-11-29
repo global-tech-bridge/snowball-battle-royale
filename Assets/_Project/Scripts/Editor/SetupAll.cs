@@ -2,14 +2,19 @@ using UnityEditor;
 
 namespace SnowballBattleRoyale.EditorTools
 {
-    /// <summary>Regenerates every generated asset in dependency order (the world scene uses the Player prefab).</summary>
+    /// <summary>
+    /// Regenerates every generated asset in dependency order: the Player prefab uses the combat
+    /// settings, and the sandbox scenes use the Player prefab.
+    /// </summary>
     public static class SetupAll
     {
         [MenuItem("Tools/Snowball/Rebuild All Generated Assets")]
         public static void RebuildAll()
         {
+            CombatSetup.BuildCombatAssets();
             PlayerSetup.BuildPlayerAssets();
             WorldSetup.BuildWorldAssets();
+            CombatSetup.BuildSandboxScene();
         }
     }
 }

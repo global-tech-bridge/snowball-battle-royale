@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c77261022203400296f3dd04f45ac62, type: 3}
+  m_Name: SnowWallSettingsSO
+  m_EditorClassIdentifier: SB.Items::SnowballBattleRoyale.Items.SnowWallSettingsSO
+  _cost: 3
+  _size: {x: 3, y: 1.5, z: 0.8}
+  _distance: 2.2
+  _sinkDepth: 0.3
+  _riseDuration: 0.25
+  _groundMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _wallPrefab: {fileID: 4623970796063978274, guid: d9943196334c84e1db02127cd5ebd2cd, type: 3}

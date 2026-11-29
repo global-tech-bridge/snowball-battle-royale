@@ -31,6 +31,8 @@ namespace SnowballBattleRoyale.Player
         private InputAction _crouch;
         private InputAction _prone;
         private InputAction _dig;
+        private InputAction _throw;
+        private InputAction _build;
 
         public Vector2 Move => _move?.ReadValue<Vector2>() ?? Vector2.zero;
 
@@ -41,6 +43,10 @@ namespace SnowballBattleRoyale.Player
         public bool DigHeld => _dig?.IsPressed() ?? false;
 
         public bool DigPressedThisFrame => _dig?.WasPressedThisFrame() ?? false;
+
+        public bool ThrowPressedThisFrame => _throw?.WasPressedThisFrame() ?? false;
+
+        public bool BuildPressedThisFrame => _build?.WasPressedThisFrame() ?? false;
 
         public bool CrouchToggled { get; private set; }
 
@@ -72,6 +78,8 @@ namespace SnowballBattleRoyale.Player
             _crouch = _gameplayMap.FindAction("Crouch", throwIfNotFound: false);
             _prone = _gameplayMap.FindAction("Prone", throwIfNotFound: false);
             _dig = _gameplayMap.FindAction("Dig", throwIfNotFound: false);
+            _throw = _gameplayMap.FindAction("Throw", throwIfNotFound: false);
+            _build = _gameplayMap.FindAction("Build", throwIfNotFound: false);
         }
 
         private void OnEnable()
