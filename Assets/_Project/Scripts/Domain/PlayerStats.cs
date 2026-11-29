@@ -15,17 +15,18 @@ namespace SnowballBattleRoyale.Domain
         public const float MaxCold = 100f;
 
         private readonly IPlayerStatsConfig _config;
+        private readonly Health _health;
         private bool _sprintLockedOut;
 
         public PlayerStats(IPlayerStatsConfig config)
         {
             _config = config ?? throw new ArgumentNullException(nameof(config));
-            Health = _config.MaxHealth;
+            _health = new Health(_config.MaxHealth);
             Stamina = _config.MaxStamina;
             Cold = 0f;
         }
 
-        public float Health { get; private set; }
+        public float Health => _health.Current;
 
         public float Stamina { get; private set; }
 
@@ -42,7 +43,7 @@ namespace SnowballBattleRoyale.Domain
 
         public float ColdNormalized => Normalize(Cold, MaxCold);
 
-        public bool IsDead => Health <= 0f;
+        public bool IsDead => _health.IsDead;
 
         /// <summary>True after stamina hit zero, until it recovers past the sprint threshold.</summary>
         public bool IsExhausted => _sprintLockedOut;
@@ -52,25 +53,9 @@ namespace SnowballBattleRoyale.Domain
         /// <summary>True once cold is high enough to double the sprint drain.</summary>
         public bool IsColdPenaltyActive => Cold >= _config.ColdStaminaPenaltyThreshold;
 
-        public void TakeDamage(float amount)
-        {
-            if (amount <= 0f || IsDead)
-            {
-                return;
-            }
+        public DamageOutcome TakeDamage(float amount) => _health.TakeDamage(amount);
 
-            Health = Math.Max(0f, Health - amount);
-        }
-
-        public void Heal(float amount)
-        {
-            if (amount <= 0f || IsDead)
-            {
-                return;
-            }
-
-            Health = Math.Min(_config.MaxHealth, Health + amount);
-        }
+        public void Heal(float amount) => _health.Heal(amount);
 
         public void SetCold(float value)
         {
