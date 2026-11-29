@@ -1,4 +1,5 @@
 using System;
+using SnowballBattleRoyale.Items;
 using SnowballBattleRoyale.World;
 using UnityEngine;
 
@@ -32,6 +33,10 @@ namespace SnowballBattleRoyale.Player
         [SerializeField]
         private LayerMask _mask = ~0;
 
+        [Tooltip("Receives the dug snow as snowballs. Optional.")]
+        [SerializeField]
+        private SnowballCarrier _carrier;
+
         private float _cooldown;
 
         /// <summary>Raised after each dig that changed the ground.</summary>
@@ -54,6 +59,11 @@ namespace SnowballBattleRoyale.Player
             {
                 Camera playerCamera = GetComponentInChildren<Camera>();
                 _aim = playerCamera != null ? playerCamera.transform : transform;
+            }
+
+            if (_carrier == null)
+            {
+                _carrier = GetComponent<SnowballCarrier>();
             }
         }
 
@@ -107,6 +117,11 @@ namespace SnowballBattleRoyale.Player
             }
 
             DigCount++;
+            if (_carrier != null)
+            {
+                _carrier.AddSnow(result.RemovedVolume);
+            }
+
             Dug?.Invoke(result, hit.point);
         }
     }
