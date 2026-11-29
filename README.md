@@ -9,7 +9,7 @@
 
 | 項目 | バージョン |
 | --- | --- |
-| Unity | `6000.3.4f1`（`ProjectSettings/ProjectVersion.txt` と一致させること） |
+| Unity | `6000.3.27f2`（`ProjectSettings/ProjectVersion.txt` と一致させること。6000.3.5f2 より前の 6.3 は Package Manager が正規パッケージを「署名が無効」と誤表示する既知の不具合あり） |
 | Git LFS | 必須（バイナリアセットは LFS 管理） |
 | IDE | Rider / Visual Studio / VS Code（`.editorconfig` 準拠） |
 
@@ -23,7 +23,7 @@
    cd snowball-battle-royale
    ```
 
-2. Unity Hub に Unity `6000.3.4f1` をインストールする（Hub の「インストール」→「エディターをインストール」）。
+2. Unity Hub に Unity `6000.3.27f2` をインストールする（Hub の「インストール」→「エディターをインストール」）。
 3. Unity Hub の「プロジェクトを追加」から、クローンしたフォルダを選択して開く。
    初回起動時にパッケージ解決とインポートが走るため数分かかる。
 4. `Assets/_Project/Scenes/00_Boot.unity` を開き、Play を押す。
