@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using NUnit.Framework;
+using SnowballBattleRoyale.Items;
 using SnowballBattleRoyale.Player;
 using SnowballBattleRoyale.World;
 using UnityEngine;
@@ -143,6 +144,21 @@ namespace SnowballBattleRoyale.Tests.PlayMode
             Assert.That(DominantLayerAt(deepest), Is.EqualTo(TerrainLayerId.DeepDirt), "Deep pit floor should be deep dirt.");
             Assert.That(DominantLayerAt(new Vector2(-20f, -20f)), Is.EqualTo(TerrainLayerId.Snow), "Untouched ground stays snow.");
             Assert.That(PathCrossesLayer(TerrainLayerId.Dirt), Is.True, "The pit wall should show dirt between snow and deep dirt.");
+        }
+
+        [UnityTest]
+        public IEnumerator Digging_PacksTheSnowIntoSnowballs()
+        {
+            var carrier = _player.GetComponent<SnowballCarrier>();
+            Assume.That(carrier, Is.Not.Null, "Player prefab has no SnowballCarrier.");
+            carrier.Pouch.TryConsume(carrier.Count);
+            yield return LookDownAtTheGround();
+
+            Press(_mouse.rightButton);
+            yield return Seconds(2.5f);
+            Release(_mouse.rightButton);
+
+            Assert.That(carrier.Count, Is.GreaterThan(0), "Dug snow should become snowballs.");
         }
 
         [UnityTest]
