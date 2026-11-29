@@ -40,13 +40,18 @@
 | しゃがみ | C（トグル） |
 | 伏せ | Z（トグル） |
 | 視点 | マウス |
-| 掘る | 右クリック（長押しで連続） |
+| 掘る | 右クリック（長押しで連続）。掘った雪は雪玉になる |
+| 雪玉を投げる | 左クリック |
+| 雪壁を建てる | Q（雪玉 3 個） |
 
 左上に HP / スタミナ / 悴みの仮バーが出る（Phase 10 で正式な HUD に置き換え）。
 
 `Assets/_Project/Scenes/Sandbox_World.unity` では 700m 四方のマップがシードから生成され、
 スポーン地点に配置される。足元の地面を右クリックで掘ると塹壕が作れる。
 マップの俯瞰図は `Tools > Snowball > Capture World Preview` で `Logs/WorldPreview/` に出力できる。
+
+`Assets/_Project/Scenes/Sandbox_Combat.unity` では、的用 Bot（8m / 15m / 22m・アーマー付き / 35m）に
+雪玉を当てたり、雪壁を建てたりできる。
 マウス感度は `Assets/_Project/Configs/Player/PlayerLookSettingsSO.asset` で調整でき、
 Play Mode 中の変更も即反映される。
 
