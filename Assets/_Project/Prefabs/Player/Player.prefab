@@ -139,6 +139,13 @@ GameObject:
   - component: {fileID: 8488667173311598358}
   - component: {fileID: 642057729700815261}
   - component: {fileID: 7356630402720459581}
+  - component: {fileID: 1708800636055432260}
+  - component: {fileID: 9111524055794151377}
+  - component: {fileID: 3753708879785703708}
+  - component: {fileID: 8814738057845318387}
+  - component: {fileID: 3437118911184164419}
+  - component: {fileID: 4362624047438160172}
+  - component: {fileID: 5471626438099894961}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -275,3 +282,105 @@ MonoBehaviour:
   _mask:
     serializedVersion: 2
     m_Bits: 4294967295
+  _carrier: {fileID: 1708800636055432260}
+--- !u!114 &1708800636055432260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7698693708936175249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d8b3e9c1d7264f39a818b32b3909784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SB.Items::SnowballBattleRoyale.Items.SnowballCarrier
+  _settings: {fileID: 11400000, guid: ffa63f84571d44cd0a60f1b27e1634f0, type: 2}
+--- !u!114 &9111524055794151377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7698693708936175249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 809d4a42d3acd47c68b4ceb489d44e44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SB.Items::SnowballBattleRoyale.Items.SnowballThrower
+  _settings: {fileID: 11400000, guid: ffa63f84571d44cd0a60f1b27e1634f0, type: 2}
+  _carrier: {fileID: 1708800636055432260}
+  _owner: {fileID: 4968790822888098282}
+--- !u!114 &3753708879785703708
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7698693708936175249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78d531da0815a4e73808c58ba7965914, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SB.Items::SnowballBattleRoyale.Items.SnowWallBuilder
+  _settings: {fileID: 11400000, guid: 5ceab978c93284a35bc555bf2f80b249, type: 2}
+  _carrier: {fileID: 1708800636055432260}
+--- !u!114 &8814738057845318387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7698693708936175249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c31faf9f2c8bc4f128d6be2885e63013, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SB.Player::SnowballBattleRoyale.Player.PlayerDamageReceiver
+  _movement: {fileID: 87263812520665571}
+  _hasBodyArmor: 0
+--- !u!114 &3437118911184164419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7698693708936175249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c38c48c4b39fb43d09f36a2d0fa0cde2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SB.Player::SnowballBattleRoyale.Player.PlayerCombat
+  _input: {fileID: 2728752542743092402}
+  _movement: {fileID: 87263812520665571}
+  _look: {fileID: 8488667173311598358}
+  _aim: {fileID: 4787976973486354372}
+  _thrower: {fileID: 9111524055794151377}
+  _builder: {fileID: 3753708879785703708}
+--- !u!114 &4362624047438160172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7698693708936175249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d963b9566839448e806c60c4f6759bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SB.UI::SnowballBattleRoyale.UI.CombatHud
+  _carrier: {fileID: 1708800636055432260}
+  _combat: {fileID: 3437118911184164419}
+--- !u!114 &5471626438099894961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7698693708936175249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9acd721712a50416fb2a3f87b74e2c43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SB.Audio::SnowballBattleRoyale.Audio.CombatAudio
+  _volume: 0.8

@@ -9,7 +9,10 @@
         "Unity.InputSystem",
         "SB.Player",
         "SB.UI",
-        "SB.World"
+        "SB.World",
+        "SB.Items",
+        "SB.AI",
+        "SB.Audio"
     ],
     "includePlatforms": [
         "Editor"
