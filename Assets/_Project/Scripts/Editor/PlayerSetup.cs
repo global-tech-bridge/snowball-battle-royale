@@ -1,5 +1,7 @@
 using System.IO;
 using System.Linq;
+using SnowballBattleRoyale.Audio;
+using SnowballBattleRoyale.Items;
 using SnowballBattleRoyale.Player;
 using SnowballBattleRoyale.UI;
 using UnityEditor;
@@ -88,6 +90,13 @@ namespace SnowballBattleRoyale.EditorTools
                 PlayerLook playerLook = root.AddComponent<PlayerLook>();
                 DebugStatusHud hud = root.AddComponent<DebugStatusHud>();
                 PlayerDigger digger = root.AddComponent<PlayerDigger>();
+                SnowballCarrier carrier = root.AddComponent<SnowballCarrier>();
+                SnowballThrower thrower = root.AddComponent<SnowballThrower>();
+                SnowWallBuilder builder = root.AddComponent<SnowWallBuilder>();
+                PlayerDamageReceiver damageReceiver = root.AddComponent<PlayerDamageReceiver>();
+                PlayerCombat combat = root.AddComponent<PlayerCombat>();
+                CombatHud combatHud = root.AddComponent<CombatHud>();
+                root.AddComponent<CombatAudio>();
 
                 SetReferences(input, ("_actions", actions));
                 SetReferences(movement, ("_statsConfig", stats), ("_input", input));
@@ -98,7 +107,28 @@ namespace SnowballBattleRoyale.EditorTools
                     ("_cameraPivot", pivot.transform),
                     ("_movement", movement));
                 SetReferences(hud, ("_player", movement));
-                SetReferences(digger, ("_input", input), ("_aim", cameraGo.transform));
+                SetReferences(digger, ("_input", input), ("_aim", cameraGo.transform), ("_carrier", carrier));
+
+                var snowballSettings = AssetDatabase.LoadAssetAtPath<SnowballSettingsSO>(CombatSetup.SnowballSettingsPath);
+                var wallSettings = AssetDatabase.LoadAssetAtPath<SnowWallSettingsSO>(CombatSetup.SnowWallSettingsPath);
+                if (snowballSettings == null || wallSettings == null)
+                {
+                    throw new System.InvalidOperationException("Combat settings missing; run CombatSetup.BuildCombatAssets first.");
+                }
+
+                SetReferences(carrier, ("_settings", snowballSettings));
+                SetReferences(thrower, ("_settings", snowballSettings), ("_carrier", carrier), ("_owner", root.transform));
+                SetReferences(builder, ("_settings", wallSettings), ("_carrier", carrier));
+                SetReferences(damageReceiver, ("_movement", movement));
+                SetReferences(
+                    combat,
+                    ("_input", input),
+                    ("_movement", movement),
+                    ("_look", playerLook),
+                    ("_aim", cameraGo.transform),
+                    ("_thrower", thrower),
+                    ("_builder", builder));
+                SetReferences(combatHud, ("_carrier", carrier), ("_combat", combat));
 
                 GameObject saved = PrefabUtility.SaveAsPrefabAsset(root, PlayerPrefabPath);
                 Debug.Log($"[PlayerSetup] Wrote {PlayerPrefabPath}");

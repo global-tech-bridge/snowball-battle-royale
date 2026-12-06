@@ -10,7 +10,7 @@ Unity Editor を MCP サーバーとして公開し、Claude Code などの AI �
 
 | 項目 | 値 |
 | --- | --- |
-| Unity | `6000.3.4f1`（Unity 6.0 以降が必要） |
+| Unity | `6000.3.27f2`（Unity 6.0 以降が必要） |
 | パッケージ | `com.unity.ai.assistant` `2.19.0-pre.2`（`Packages/manifest.json` に記載済み） |
 | クライアント | Claude Code |
 
