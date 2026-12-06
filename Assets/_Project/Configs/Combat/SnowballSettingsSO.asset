@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a160723f8da0b4f83a8acabca96b413c, type: 3}
+  m_Name: SnowballSettingsSO
+  m_EditorClassIdentifier: SB.Items::SnowballBattleRoyale.Items.SnowballSettingsSO
+  _speed: 50
+  _gravity: 9.8
+  _lifetime: 3
+  _radius: 0.12
+  _hitMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _damage: 20
+  _throwCooldown: 0.35
+  _spawnDistance: 0.6
+  _coldThreshold: 25
+  _spreadAtThreshold: 1.5
+  _spreadAtMaxCold: 6
+  _capacity: 10
+  _startingSnowballs: 10
+  _snowballsPerCubicMetre: 0.5
+  _snowballPrefab: {fileID: 869367917389080695, guid: 06491cf961e4d4a62886168cce96a1df, type: 3}
+  _impactEffect: {fileID: 7788768307393611121, guid: 3765318dd0b974957ac35ac79aea59d2, type: 3}
+  _defeatEffect: {fileID: 453409795305744527, guid: af9a73578f2914552a807de1ede61451, type: 3}
