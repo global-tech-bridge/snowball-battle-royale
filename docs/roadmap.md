@@ -8,7 +8,7 @@ Snowball Battle Royale の開発フェーズ一覧。各フェーズは GitHub I
 | 2 | [#11](https://github.com/global-tech-bridge/snowball-battle-royale/issues/11) | プレイヤーコントローラー（FPS 移動・視点・スタミナ） | 完了 |
 | 3 | [#12](https://github.com/global-tech-bridge/snowball-battle-royale/issues/12) | ワールド・地形（バイオーム・小屋・掘削システム） | 完了 |
 | 4 | [#13](https://github.com/global-tech-bridge/snowball-battle-royale/issues/13) | 戦闘・雪玉（投擲・当たり判定・雪壁構築） | 完了 |
-| 5 | [#14](https://github.com/global-tech-bridge/snowball-battle-royale/issues/14) | 悴み（Cold）システム | 未着手 |
+| 5 | [#14](https://github.com/global-tech-bridge/snowball-battle-royale/issues/14) | 悴み（Cold）システム | 完了 |
 | 6 | [#15](https://github.com/global-tech-bridge/snowball-battle-royale/issues/15) | インベントリ・アイテム（8 スロット・9 種） | 未着手 |
 | 7 | [#16](https://github.com/global-tech-bridge/snowball-battle-royale/issues/16) | AI Bot（99 体 FSM・戦闘・建築・16 ポーズ） | 未着手 |
 | 8 | [#17](https://github.com/global-tech-bridge/snowball-battle-royale/issues/17) | 天候・フェーズ（時間進行・気温・吹雪） | 未着手 |
@@ -66,6 +66,11 @@ DeepSnow ×3 / FrozenLake ×2 と背景の Plain。樹木 1100 本・岩 250 個
 上昇要因は 気温（sqrt 曲線）/ 雪玉所持 / 停止 / 深雪 / 掘削。
 回復要因は 焚き火近傍（< 8m）/ 防寒着（×0.5）/ 長靴（×0.8）。
 デバフ段階は 25%（速度低下）/ 75%（スタミナ 2 倍消費）/ 85%（継続ダメージ）。
+
+気温による上昇は √|気温| に比例し、終盤の -31°C でも急激には増えない。焚き火は終盤でも必ず暖まれる強さ。
+Player の装備（防寒着・長靴）の切り替えと懐中電灯の点灯は Phase 6 が担う。
+
+詳細は [docs/gameplay-systems.md](gameplay-systems.md) Section 2。
 
 ## Phase 6: インベントリ・アイテム
 
