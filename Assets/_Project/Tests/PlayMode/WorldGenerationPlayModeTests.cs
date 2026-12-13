@@ -209,6 +209,32 @@ namespace SnowballBattleRoyale.Tests.PlayMode
             Assert.That(result.Applied, Is.False);
         }
 
+        // ---------- cold ----------
+
+        [UnityTest]
+        public IEnumerator StandingInDeepSnow_CountsAsDeepSnowForCold()
+        {
+            BiomeRegion deep = Blueprint.Layout.Regions.First(r => r.Type == BiomeType.DeepSnow);
+#if UNITY_EDITOR
+            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Player/Player.prefab");
+#else
+            GameObject prefab = null;
+#endif
+            GameObject player = Object.Instantiate(prefab, _world.GroundPoint(deep.Center) + (Vector3.up * 0.1f), Quaternion.identity);
+            try
+            {
+                yield return null;
+                yield return null;
+
+                var cold = player.GetComponent<SnowballBattleRoyale.Player.PlayerCold>();
+                Assert.That(cold.LastConditions.InDeepSnow, Is.True);
+            }
+            finally
+            {
+                Object.DestroyImmediate(player);
+            }
+        }
+
         // ---------- campfire lifetime ----------
 
         [UnityTest]

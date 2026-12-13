@@ -146,6 +146,9 @@ GameObject:
   - component: {fileID: 3437118911184164419}
   - component: {fileID: 4362624047438160172}
   - component: {fileID: 5471626438099894961}
+  - component: {fileID: 8122763081924321445}
+  - component: {fileID: 8165149129150339450}
+  - component: {fileID: 8921875075448540491}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -262,6 +265,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SB.UI::SnowballBattleRoyale.UI.DebugStatusHud
   _player: {fileID: 87263812520665571}
+  _cold: {fileID: 8122763081924321445}
   _showMovementDebug: 1
 --- !u!114 &7356630402720459581
 MonoBehaviour:
@@ -384,3 +388,54 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SB.Audio::SnowballBattleRoyale.Audio.CombatAudio
   _volume: 0.8
+--- !u!114 &8122763081924321445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7698693708936175249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2551c69a7bffa44eb800d4556246be2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SB.Player::SnowballBattleRoyale.Player.PlayerCold
+  _config: {fileID: 11400000, guid: 89af3cd038ad04d6a8285d5abaf97716, type: 2}
+  _movement: {fileID: 87263812520665571}
+  _carrier: {fileID: 1708800636055432260}
+  _digger: {fileID: 7356630402720459581}
+  _hasColdArmor: 0
+  _hasBoots: 0
+--- !u!114 &8165149129150339450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7698693708936175249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a2d0c817fa0e4d58be092a0522e18b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SB.UI::SnowballBattleRoyale.UI.ColdHud
+  _cold: {fileID: 8122763081924321445}
+  _movement: {fileID: 87263812520665571}
+--- !u!114 &8921875075448540491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7698693708936175249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ecbd23ef34714253bf909367cdb7a65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SB.World::SnowballBattleRoyale.World.MeltZoneEmitter
+  _zonePrefab: {fileID: 3192621272985209491, guid: 34cd249afb3824b7ca1768cd3391b583, type: 3}
+  _aim: {fileID: 4787976973486354372}
+  _range: 6
+  _interval: 0.5
+  _groundMask:
+    serializedVersion: 2
+    m_Bits: 4294967295

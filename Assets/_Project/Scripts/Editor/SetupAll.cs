@@ -12,6 +12,7 @@ namespace SnowballBattleRoyale.EditorTools
         public static void RebuildAll()
         {
             CombatSetup.BuildCombatAssets();
+            ColdSetup.BuildColdAssets();
             PlayerSetup.BuildPlayerAssets();
             WorldSetup.BuildWorldAssets();
             CombatSetup.BuildSandboxScene();

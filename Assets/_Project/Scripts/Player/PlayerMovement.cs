@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using SnowballBattleRoyale.Domain;
 using UnityEngine;
 
@@ -52,6 +53,7 @@ namespace SnowballBattleRoyale.Player
         private Vector3 _horizontalVelocity;
         private float _verticalVelocity;
         private float _heightVelocity;
+        private readonly Dictionary<string, float> _speedModifiers = new Dictionary<string, float>();
 
         /// <summary>Health / stamina / cold for this player. Other systems read it from here.</summary>
         public PlayerStats Stats { get; private set; }
@@ -59,6 +61,26 @@ namespace SnowballBattleRoyale.Player
         public MovementMode CurrentMode { get; private set; } = MovementMode.Walk;
 
         public float CurrentSpeed => _horizontalVelocity.magnitude;
+
+        /// <summary>Product of all speed modifiers (cold, and later gear); 1 when none apply.</summary>
+        public float SpeedMultiplier { get; private set; } = 1f;
+
+        /// <summary>
+        /// Sets one named multiplier on movement speed, e.g. "cold" or (Phase 6) "boots". Setting a
+        /// source to 1 removes its effect. All sources multiply together.
+        /// </summary>
+        public void SetSpeedModifier(string source, float multiplier)
+        {
+            _speedModifiers[source] = Mathf.Max(0f, multiplier);
+
+            float product = 1f;
+            foreach (float value in _speedModifiers.Values)
+            {
+                product *= value;
+            }
+
+            SpeedMultiplier = product;
+        }
 
         public bool IsGrounded => _controller != null && _controller.isGrounded;
 
@@ -118,14 +140,15 @@ namespace SnowballBattleRoyale.Player
         private void ApplyMotion(Vector2 moveInput, float deltaTime)
         {
             Vector3 direction = (transform.right * moveInput.x) + (transform.forward * moveInput.y);
-            Vector3 targetVelocity = direction * Stats.GetSpeed(CurrentMode);
+            float speed = Stats.GetSpeed(CurrentMode) * SpeedMultiplier;
+            Vector3 targetVelocity = direction * speed;
 
             _horizontalVelocity = _acceleration <= 0f
                 ? targetVelocity
                 : Vector3.MoveTowards(
                     _horizontalVelocity,
                     targetVelocity,
-                    (Stats.GetSpeed(CurrentMode) / _acceleration) * deltaTime);
+                    (speed / _acceleration) * deltaTime);
 
             if (_controller.isGrounded && _verticalVelocity < 0f)
             {

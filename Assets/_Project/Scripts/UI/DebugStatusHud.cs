@@ -21,6 +21,10 @@ namespace SnowballBattleRoyale.UI
         [SerializeField]
         private PlayerMovement _player;
 
+        [Tooltip("Optional: colours the cold bar by debuff stage.")]
+        [SerializeField]
+        private PlayerCold _cold;
+
         [Tooltip("Also show the current movement mode and speed.")]
         [SerializeField]
         private bool _showMovementDebug = true;
@@ -74,10 +78,14 @@ namespace SnowballBattleRoyale.UI
                 $"{stats.Stamina:0} / {stats.MaxStamina:0}{staminaSuffix}");
             y += RowSpacing;
 
-            Color coldColor = stats.IsColdPenaltyActive
-                ? new Color(0.35f, 0.6f, 0.95f)
-                : new Color(0.45f, 0.65f, 0.8f);
-            string coldSuffix = stats.IsColdPenaltyActive ? "  (x2 DRAIN)" : string.Empty;
+            ColdStage stage = _cold != null && _cold.System != null ? _cold.System.StageFor(stats.Cold) : ColdStage.None;
+            (Color coldColor, string coldSuffix) = stage switch
+            {
+                ColdStage.Freezing => (new Color(0.55f, 0.35f, 0.95f), "  FREEZING"),
+                ColdStage.StaminaDrain => (new Color(0.2f, 0.45f, 0.95f), "  STAMINA x2"),
+                ColdStage.Slowed => (new Color(0.35f, 0.65f, 0.95f), "  SLOWED"),
+                _ => (new Color(0.55f, 0.8f, 0.95f), string.Empty),
+            };
             DrawBar(y, "COLD", stats.ColdNormalized, coldColor, $"{stats.Cold:0}%{coldSuffix}");
             y += RowSpacing;
 
