@@ -1,6 +1,7 @@
 using SnowballBattleRoyale.Domain;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 namespace SnowballBattleRoyale.Player
 {
@@ -25,6 +26,11 @@ namespace SnowballBattleRoyale.Player
         private bool _lockCursor = true;
 
         private InputActionMap _gameplayMap;
+        private InputActionMap _uiMap;
+        private InputAction _useItem;
+        private InputAction _interact;
+        private InputAction _slotSelect;
+        private InputAction _toggleLanguage;
         private InputAction _move;
         private InputAction _look;
         private InputAction _sprint;
@@ -47,6 +53,34 @@ namespace SnowballBattleRoyale.Player
         public bool ThrowPressedThisFrame => _throw?.WasPressedThisFrame() ?? false;
 
         public bool BuildPressedThisFrame => _build?.WasPressedThisFrame() ?? false;
+
+        public bool UseItemPressedThisFrame => _useItem?.WasPressedThisFrame() ?? false;
+
+        public bool InteractPressedThisFrame => _interact?.WasPressedThisFrame() ?? false;
+
+        public bool LanguageTogglePressedThisFrame => _toggleLanguage?.WasPressedThisFrame() ?? false;
+
+        /// <summary>Slot (0-7) whose number key was pressed this frame, or -1.</summary>
+        public int SelectedSlotThisFrame
+        {
+            get
+            {
+                if (_slotSelect == null)
+                {
+                    return -1;
+                }
+
+                foreach (InputControl control in _slotSelect.controls)
+                {
+                    if (control is ButtonControl button && button.wasPressedThisFrame && int.TryParse(control.name, out int number))
+                    {
+                        return number - 1;
+                    }
+                }
+
+                return -1;
+            }
+        }
 
         public bool CrouchToggled { get; private set; }
 
@@ -80,6 +114,12 @@ namespace SnowballBattleRoyale.Player
             _dig = _gameplayMap.FindAction("Dig", throwIfNotFound: false);
             _throw = _gameplayMap.FindAction("Throw", throwIfNotFound: false);
             _build = _gameplayMap.FindAction("Build", throwIfNotFound: false);
+            _useItem = _gameplayMap.FindAction("UseItem", throwIfNotFound: false);
+            _interact = _gameplayMap.FindAction("Interact", throwIfNotFound: false);
+            _slotSelect = _gameplayMap.FindAction("SlotSelect", throwIfNotFound: false);
+
+            _uiMap = _actions.FindActionMap("UI", throwIfNotFound: false);
+            _toggleLanguage = _uiMap?.FindAction("ToggleLanguage", throwIfNotFound: false);
         }
 
         private void OnEnable()
@@ -90,6 +130,7 @@ namespace SnowballBattleRoyale.Player
             }
 
             _gameplayMap.Enable();
+            _uiMap?.Enable();
 
             if (_crouch != null)
             {
@@ -120,6 +161,7 @@ namespace SnowballBattleRoyale.Player
             }
 
             _gameplayMap?.Disable();
+            _uiMap?.Disable();
 
             if (_lockCursor)
             {
