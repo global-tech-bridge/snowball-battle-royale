@@ -3,6 +3,7 @@ using System.Linq;
 using SnowballBattleRoyale.Audio;
 using SnowballBattleRoyale.Items;
 using SnowballBattleRoyale.Player;
+using SnowballBattleRoyale.World;
 using SnowballBattleRoyale.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -97,6 +98,9 @@ namespace SnowballBattleRoyale.EditorTools
                 PlayerCombat combat = root.AddComponent<PlayerCombat>();
                 CombatHud combatHud = root.AddComponent<CombatHud>();
                 root.AddComponent<CombatAudio>();
+                PlayerCold cold = root.AddComponent<PlayerCold>();
+                ColdHud coldHud = root.AddComponent<ColdHud>();
+                MeltZoneEmitter meltEmitter = root.AddComponent<MeltZoneEmitter>();
 
                 SetReferences(input, ("_actions", actions));
                 SetReferences(movement, ("_statsConfig", stats), ("_input", input));
@@ -106,7 +110,7 @@ namespace SnowballBattleRoyale.EditorTools
                     ("_input", input),
                     ("_cameraPivot", pivot.transform),
                     ("_movement", movement));
-                SetReferences(hud, ("_player", movement));
+                SetReferences(hud, ("_player", movement), ("_cold", cold));
                 SetReferences(digger, ("_input", input), ("_aim", cameraGo.transform), ("_carrier", carrier));
 
                 var snowballSettings = AssetDatabase.LoadAssetAtPath<SnowballSettingsSO>(CombatSetup.SnowballSettingsPath);
@@ -129,6 +133,24 @@ namespace SnowballBattleRoyale.EditorTools
                     ("_thrower", thrower),
                     ("_builder", builder));
                 SetReferences(combatHud, ("_carrier", carrier), ("_combat", combat));
+
+                var coldConfig = AssetDatabase.LoadAssetAtPath<ColdSystemConfigSO>(ColdSetup.ColdConfigPath);
+                var meltZone = AssetDatabase.LoadAssetAtPath<MeltZone>(ColdSetup.MeltZonePrefabPath);
+                if (coldConfig == null || meltZone == null)
+                {
+                    throw new System.InvalidOperationException("Cold assets missing; run ColdSetup.BuildColdAssets first.");
+                }
+
+                SetReferences(
+                    cold,
+                    ("_config", coldConfig),
+                    ("_movement", movement),
+                    ("_carrier", carrier),
+                    ("_digger", digger));
+                SetReferences(coldHud, ("_cold", cold), ("_movement", movement));
+
+                // The Phase 6 flashlight switches this on; until then it stays idle.
+                SetReferences(meltEmitter, ("_zonePrefab", meltZone), ("_aim", cameraGo.transform));
 
                 GameObject saved = PrefabUtility.SaveAsPrefabAsset(root, PlayerPrefabPath);
                 Debug.Log($"[PlayerSetup] Wrote {PlayerPrefabPath}");
