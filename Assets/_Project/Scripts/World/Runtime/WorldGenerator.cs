@@ -47,6 +47,9 @@ namespace SnowballBattleRoyale.World
 
         public TerrainDigSystem DigSystem { get; private set; }
 
+        /// <summary>The most recently generated world in play, or null. Cold uses it to detect deep snow.</summary>
+        public static WorldGenerator Active { get; private set; }
+
         public bool IsGenerated => Terrain != null;
 
         /// <summary>Last generation time in milliseconds.</summary>
@@ -112,7 +115,20 @@ namespace SnowballBattleRoyale.World
                 this,
                 LogCategory);
 
+            if (Application.isPlaying)
+            {
+                Active = this;
+            }
+
             Generated?.Invoke(this);
+        }
+
+        private void OnDestroy()
+        {
+            if (Active == this)
+            {
+                Active = null;
+            }
         }
 
         public void Clear()
@@ -133,6 +149,11 @@ namespace SnowballBattleRoyale.World
             _root = null;
             Terrain = null;
             DigSystem = null;
+            if (Active == this)
+            {
+                Active = null;
+            }
+
             Blueprint = null;
         }
 
