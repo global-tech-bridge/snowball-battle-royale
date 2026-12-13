@@ -48,6 +48,18 @@ namespace SnowballBattleRoyale.Player
 
         public int DigCount { get; private set; }
 
+        /// <summary>Dig width multiplier from the equipped tool (the shovel makes it 2).</summary>
+        public float RadiusScale { get; private set; } = 1f;
+
+        /// <summary>Dig depth multiplier from the equipped tool (the shovel makes it 2).</summary>
+        public float DepthScale { get; private set; } = 1f;
+
+        public void SetToolScales(float radiusScale, float depthScale)
+        {
+            RadiusScale = Mathf.Max(0.1f, radiusScale);
+            DepthScale = Mathf.Max(0.1f, depthScale);
+        }
+
         private void Awake()
         {
             if (_input == null)
@@ -110,7 +122,7 @@ namespace SnowballBattleRoyale.Player
                 return;
             }
 
-            DigResult result = digSystem.Dig(hit.point);
+            DigResult result = digSystem.Dig(hit.point, RadiusScale, DepthScale);
             if (!result.Applied)
             {
                 return;

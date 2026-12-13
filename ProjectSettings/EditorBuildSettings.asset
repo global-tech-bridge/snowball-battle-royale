@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Sandbox_Combat.unity
     guid: b758a705ce1d84082a3da2659912c33f
+  - enabled: 1
+    path: Assets/_Project/Scenes/Sandbox_Items.unity
+    guid: 4551fcab6272b4b72ac266eb278a2d64
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
