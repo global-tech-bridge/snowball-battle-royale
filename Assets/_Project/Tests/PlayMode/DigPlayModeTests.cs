@@ -162,6 +162,25 @@ namespace SnowballBattleRoyale.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator Digging_ChillsYourHands()
+        {
+            // At 0 C the air adds nothing; the digs are what we measure.
+            SnowballBattleRoyale.World.Climate.TemperatureCelsius = 0f;
+            var stats = _player.GetComponent<PlayerMovement>().Stats;
+            yield return LookDownAtTheGround();
+            stats.SetCold(0f);
+
+            Press(_mouse.rightButton);
+            yield return Seconds(2.5f);
+            Release(_mouse.rightButton);
+            SnowballBattleRoyale.World.Climate.Reset();
+
+            // Every other source of chill is positive, so cold is at least the digs' share.
+            Assume.That(_digger.DigCount, Is.GreaterThan(5));
+            Assert.That(stats.Cold, Is.GreaterThanOrEqualTo(_digger.DigCount * 0.4f), "Each dig should add a chill.");
+        }
+
+        [UnityTest]
         public IEnumerator LookingAtTheSky_DigsNothing()
         {
             for (int i = 0; i < 5; i++)
