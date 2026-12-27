@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 596f543df87cc4becac09967348b5a13, type: 3}
+  m_Name: Item_Shovel
+  m_EditorClassIdentifier: SB.Items::SnowballBattleRoyale.Items.ShovelItemSO
+  _nameJapanese: "\u30B9\u30B3\u30C3\u30D7"
+  _nameEnglish: Shovel
+  _iconColor: {r: 0.75, g: 0.77, b: 0.8, a: 1}
+  _digRadiusScale: 2
+  _digDepthScale: 2

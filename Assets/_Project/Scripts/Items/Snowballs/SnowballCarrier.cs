@@ -3,12 +3,22 @@ using UnityEngine;
 
 namespace SnowballBattleRoyale.Items
 {
-    /// <summary>The snowballs a player or bot is carrying. Phase 6 folds this into the inventory.</summary>
+    /// <summary>
+    /// The snowballs a player or bot is carrying. With an <see cref="InventoryHolder"/> they live in the
+    /// inventory's snowball slot; without one (bots) the pouch keeps its own count.
+    /// </summary>
     [DisallowMultipleComponent]
     public sealed class SnowballCarrier : MonoBehaviour
     {
         [SerializeField]
         private SnowballSettingsSO _settings;
+
+        [Tooltip("Optional: store snowballs in this inventory's snowball slot.")]
+        [SerializeField]
+        private InventoryHolder _inventory;
+
+        [SerializeField]
+        private SnowballItemSO _snowballItem;
 
         private SnowballPouch _pouch;
 
@@ -24,9 +34,13 @@ namespace SnowballBattleRoyale.Items
 
         private SnowballPouch CreatePouch()
         {
-            return _settings != null
-                ? new SnowballPouch(_settings.Capacity, _settings.StartingSnowballs)
-                : new SnowballPouch(10, 0);
+            int starting = _settings != null ? _settings.StartingSnowballs : 0;
+            if (_inventory != null && _snowballItem != null)
+            {
+                return new SnowballPouch(_inventory.Inventory, _snowballItem, starting);
+            }
+
+            return new SnowballPouch(_settings != null ? _settings.Capacity : 10, starting);
         }
     }
 }

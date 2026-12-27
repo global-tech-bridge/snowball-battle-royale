@@ -32,6 +32,9 @@ namespace SnowballBattleRoyale.World
 
         public bool IsEmitting { get; set; }
 
+        /// <summary>Whether the last pass melted snow (the light is on the ground, in reach).</summary>
+        public bool IsMelting { get; private set; }
+
         public Transform Aim
         {
             get => _aim;
@@ -52,6 +55,7 @@ namespace SnowballBattleRoyale.World
             if (!IsEmitting || _zonePrefab == null)
             {
                 _cooldown = 0f;
+                IsMelting = false;
                 return;
             }
 
@@ -62,7 +66,7 @@ namespace SnowballBattleRoyale.World
             }
 
             _cooldown = _interval;
-            MeltWhereAimed();
+            IsMelting = MeltWhereAimed() != null;
         }
 
         /// <summary>Melts the ground the aim is pointing at; returns the zone, or null if out of reach.</summary>

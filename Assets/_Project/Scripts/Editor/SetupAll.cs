@@ -13,9 +13,12 @@ namespace SnowballBattleRoyale.EditorTools
         {
             CombatSetup.BuildCombatAssets();
             ColdSetup.BuildColdAssets();
+            ItemSetup.BuildItemAssets();
             PlayerSetup.BuildPlayerAssets();
             WorldSetup.BuildWorldAssets();
+            ItemSetup.WireWorldReferences();
             CombatSetup.BuildSandboxScene();
+            ItemSetup.BuildSandboxScene();
         }
     }
 }

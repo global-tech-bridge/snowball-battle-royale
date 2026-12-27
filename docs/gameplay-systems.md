@@ -98,7 +98,7 @@
 | `MeltZoneState` | Pure C# (`SB.Domain`) | 溶けた地面の寿命と範囲 |
 | `ColdSystemConfigSO` | ScriptableObject (`SB.World`) | 調整値アセット |
 | `Climate` | static (`SB.World`) | 現在の気温（Phase 8 の天候が動かす） |
-| `MeltZone` / `MeltZoneEmitter` | MonoBehaviour (`SB.World`) | 溶けた地面、ライトによる発生（Phase 6 の懐中電灯が点灯を切り替える） |
+| `MeltZone` / `MeltZoneEmitter` | MonoBehaviour (`SB.World`) | 溶けた地面、ライトによる発生（懐中電灯の点灯中だけ発生させる。Section 4） |
 | `PlayerCold` | MonoBehaviour (`SB.Player`) | 状況を集めて `ColdSystem` を回し、結果をプレイヤーに反映 |
 | `ColdHud` | MonoBehaviour (`SB.UI`) | 画面の青い霜・段階ごとの警告（仮 UI） |
 
@@ -137,7 +137,7 @@
 
 - 計算は「(上昇要因の合計) × 装備の倍率 − 暖まる量」。装備は暖まる量を弱めない
 - 終盤の -31°C で雪玉を 10 個持って立ち止まっていても、焚き火のそばなら悴みは下がる
-- 防寒着・長靴の着脱は Phase 6 のアイテムが `PlayerCold.HasColdArmor` / `HasBoots` を切り替える
+- 防寒着・長靴の着脱は `PlayerItems` が `PlayerCold.HasColdArmor` / `HasBoots` を切り替える（Section 4）
 
 ### 2.4 デバフの段階
 
@@ -149,7 +149,7 @@
 
 - 75% の段階は `PlayerStatsSO`（Phase 2）が適用し、HUD の表示用に `ColdSystemConfigSO` にも同じ値を持つ。
   両者の既定値が一致することをテストで保証している
-- 移動速度の倍率は `PlayerMovement.SetSpeedModifier("cold", …)` で掛ける。Phase 6 の装備も同じ仕組みで重ねる
+- 移動速度の倍率は `PlayerMovement.SetSpeedModifier("cold", …)` で掛ける。装備は `"gear"` で重ねる（Section 4）
 
 ### 2.5 メルトゾーン
 
@@ -158,7 +158,7 @@
 - `MeltZoneEmitter` が点灯中、視線の先 6m 以内の地面（上向きの面で、人や Bot ではないもの）に 0.5 秒ごとに
   ゾーンを作る。同じ場所を照らし続けると、新しく作らずに既存のゾーンの寿命を延ばす
 - 見た目は暗く濡れた雪の円盤で、寿命に合わせて薄れて消える
-- 懐中電灯（電池・F キーでの点灯）は Phase 6。Player プレハブには発生装置を付けてあり、Phase 6 は点灯を切り替えるだけでよい
+- 懐中電灯（電池・F キーでの点灯）は Section 4
 
 ### 2.6 HUD
 
@@ -182,7 +182,7 @@
 | `ThrowAccuracy` | Pure C# (`SB.Domain`) | 悴みによる投擲のばらつき |
 | `Health` / `DamageCalculator` | Pure C# (`SB.Domain`) | 体力・ダメージ・ボディアーマー軽減 |
 | `IDamageable` / `DamageInfo` | interface (`SB.Domain`) | 雪玉が当たって傷つくもの |
-| `SnowballPouch` | Pure C# (`SB.Domain`) | 持っている雪玉の数（Phase 6 でインベントリへ移行） |
+| `SnowballPouch` | Pure C# (`SB.Domain`) | 持っている雪玉の数。Player はインベントリの雪玉スロットを使う（Section 4） |
 | `OrientedBox` / `SnowWallPlacement` | Pure C# (`SB.Domain`) | 回転した直方体（OBB）の判定、壁の置き場所 |
 | `CombatEvents` | static (`SB.Domain`) | 投擲・着弾・被弾・撃破・壁構築の通知 |
 | `Snowball` / `SnowballThrower` / `SnowballCarrier` | MonoBehaviour (`SB.Items`) | 雪玉の飛行と当たり判定、投擲（Player/Bot 共用）、所持数 |
@@ -227,7 +227,7 @@
 ### 3.4 ダメージ
 
 - `DamageCalculator.Compute(base, hasBodyArmor)` — ボディアーマー着用時は **-50%**
-- ボディアーマーの着脱は Phase 6 のアイテムが `PlayerDamageReceiver.HasBodyArmor` を切り替える
+- ボディアーマーの着脱は `PlayerItems` が `PlayerDamageReceiver.HasBodyArmor` を切り替える（Section 4）
 - プレイヤーの体力は `PlayerStats`（内部で `Health` を使用）。体力 0 で投擲・構築ができなくなる
   （倒れたときの処理は後続フェーズ）
 
@@ -276,6 +276,90 @@ Phase 7 の AI Bot までのつなぎ。動かないが、`IDamageable` を実�
 ### 3.9 テストシーン
 
 `Assets/_Project/Scenes/Sandbox_Combat.unity` — 平らな雪原に的用 Bot を 8m / 15m / 22m（アーマー付き）/ 35m に配置。
+
+## Section 4: インベントリ・アイテム（Phase 6 / Issue #15）
+
+### 4.1 構成
+
+| クラス | 種別 | 責務 |
+| --- | --- | --- |
+| `InventorySystem` / `InventorySlot` | Pure C# (`SB.Domain`) | 8 スロット、雪玉スタック、装備フラグ、選択中スロット、アイテムごとの状態（電池） |
+| `IItemDefinition` / `ItemKind` | interface / enum (`SB.Domain`) | インベントリが知るアイテムの情報 |
+| `EquipmentEffects` | Pure C# (`SB.Domain`) | 装備中のアイテムの効果をまとめたもの |
+| `FlashlightBattery` | Pure C# (`SB.Domain`) | 懐中電灯の電池 |
+| `GameLanguage` | static (`SB.Domain`) | 表示言語（日本語 / 英語） |
+| `ItemSO` + 派生 9 種 | ScriptableObject (`SB.Items`) | アイテムの定義と効果の数値 |
+| `ItemCatalogSO` / `LootTableSO` / `LootRoll` | (`SB.Items`) | 全アイテム一覧、小屋の中身の抽選 |
+| `LootContainer` | MonoBehaviour (`SB.Items`) | 小屋の中身。中身がある間ビーコンを点ける |
+| `InventoryHolder` / `Flashlight` / `CampfirePlacer` | MonoBehaviour (`SB.Items`) | インベントリの所持、懐中電灯、焚き火の設置 |
+| `PlayerInteractor` / `PlayerItems` | MonoBehaviour (`SB.Player`) | E で調べる / 数字キーで選ぶ・F で使う・装備効果の反映・L で言語切替 |
+| `InventoryHud` | MonoBehaviour (`SB.UI`) | スロット・プロンプト・メッセージ（仮 UI） |
+
+### 4.2 インベントリ
+
+- **8 スロット**。雪玉は 1 スロットにまとめて**最大 10 個**、それ以外のアイテムは 1 スロットに 1 個
+- 雪玉が 2 スロット目にはみ出すことはない（所持上限 10 を Phase 4 から変えないため）
+- Phase 4 の雪玉の所持数（`SnowballPouch`）は、中身をインベントリの雪玉スロットに置き換えた。
+  投擲・雪壁・掘削・悴みのコードは変更していない。インベントリを持たない Bot は従来どおり単独で数える
+- スロットが全部埋まっていて雪玉スロットがないと、掘っても雪玉は増えない
+
+### 4.3 操作
+
+| 操作 | キー |
+| --- | --- |
+| 小屋を調べる（中身をすべて取る） | E（小屋の中心から 2.5m 以内） |
+| スロットを選ぶ | 1〜8 |
+| 選んだアイテムを使う | F |
+| アイテム名の言語を切り替える | L |
+
+F の動作は選んだアイテムで決まる。
+
+| 選んだアイテム | F |
+| --- | --- |
+| 懐中電灯・防具・長靴・スコップ・スノーボールメーカー | 装備の ON / OFF（効果はすぐ反映） |
+| ライター・木材 | 両方持っていれば 1.5m 前に焚き火を置き、両方を 1 つずつ使う |
+| 雪玉 | なし（左クリックで投げる） |
+
+### 4.4 アイテムの効果
+
+| アイテム | 効果 |
+| --- | --- |
+| 雪玉 | 投げる・雪壁の材料（Phase 4）。小屋には置かれず、掘って集める |
+| 懐中電灯 | 点灯中は前方を照らし、視線の先 6m 以内の地面を溶かす（メルトゾーン）。電池 100%、点灯 -4%/秒、雪を溶かしている間 -6%/秒。切れると消え、再点灯できない |
+| ライター + 木材 | 焚き火を置く（90 秒燃える。暖まり半径 8m） |
+| ボディアーマー | **被ダメージ -50%**、移動速度 -15% |
+| 防寒着 | **悴みの上昇 -50%**、移動速度 -10% |
+| 長靴 | **移動速度 +20%**、悴みの上昇 -20% |
+| スコップ | 掘る範囲・深さ × 2 |
+| スノーボールメーカー | 掘った雪から作れる雪玉 × 3 |
+
+- 速度の効果は掛け算で重なる（防具・防寒着・長靴を全部着ると × 0.85 × 0.9 × 1.2 = × 0.92）
+- 同じ種類の装備を 2 つ着けても効果は 1 つ分
+- ボディアーマーの -50% は `DamageCalculator`、防寒着・長靴の悴み軽減は `ColdSystemConfigSO`（Phase 4・5）が持つ数値をそのまま使う
+- 懐中電灯の残量はスロットに保存される
+
+### 4.5 小屋とビーコン
+
+- 小屋 1 棟に **1〜2 個**、重複なしで抽選する（雪玉以外の 8 種）
+- 抽選は小屋の位置とくじ表のシードで決まるので、**同じワールドなら毎回同じ中身**になる
+- 抽選の重み: 木材 1.2 / 懐中電灯・ライター・防寒着・長靴 1.0 / ボディアーマー・スコップ 0.8 / スノーボールメーカー 0.6
+- **中身が残っている間だけ緑のビーコンが立つ**。空になると消える。持ち物がいっぱいで取れなかった分は残り、ビーコンも残る
+
+### 4.6 多言語表示
+
+アイテム名は日本語と英語を持ち、L キーで切り替える（既定は日本語）。HUD のプロンプトとメッセージも追従する。
+Unity Localization への移行は Phase 10 で、L キーによる切り替えもそちらに引き継ぐ。
+今回 Unity Localization を使わなかったのは、文字列テーブルをビルドに含めるために Addressables の事前ビルドが必要になり、Phase 10 の作業と重なるため。
+
+### 4.7 テストシーン
+
+`Assets/_Project/Scenes/Sandbox_Items.unity` — 掘れる平らな雪原に、中身を固定した小屋が 3 棟ある。
+
+- 服の小屋: 長靴・ボディアーマー・防寒着
+- 道具の小屋: 懐中電灯・スコップ・スノーボールメーカー
+- 焚き火の小屋: ライター・木材
+
+3 秒ごとに雪玉を投げてくる訓練用の的もあり、ボディアーマーの有無でダメージが変わるのを確かめられる。
 
 ## Section 5: ワールド・地形（Phase 3 / Issue #12）
 
@@ -351,7 +435,7 @@ WorldGenConfig (seed + 各種設定)
   集落内の焚き火は集落の高さを引き継ぐ（段差ができない）
 - 小屋と井戸の足元は掘削不可
 - 焚き火は暖まり半径 8m を持つ（Phase 5 の悴み回復で使う）。燃焼スケジュールは Phase 8 で天候フェーズ連動に置き換える
-- 小屋のビーコンは Phase 6 でアイテムの有無に応じて表示を切り替える
+- 小屋のビーコンは中身が残っている間だけ表示する（Section 4）
 
 ### 5.4 木・岩
 
@@ -386,7 +470,7 @@ WorldGenConfig (seed + 各種設定)
   雪が崩れるように溝は深くなるほど広がり、穴に落ちても歩いて出られる
   （プレイヤーの登坂限界は 50°、ジャンプは未実装）
 - 1 回の掘削で取り除いた雪の体積を返す（Phase 6・7 で雪玉の獲得量に使う）
-- Bot（Phase 7）も同じ `TerrainDigSystem.Dig` を通る。スコップ（Phase 6）は半径・深さの倍率で表現する
+- Bot（Phase 7）も同じ `TerrainDigSystem.Dig` を通る。スコップは半径・深さの倍率で表現する（Section 4）
 
 ### 5.6 掘った深さによる地面の色
 

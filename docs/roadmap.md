@@ -68,15 +68,18 @@ DeepSnow ×3 / FrozenLake ×2 と背景の Plain。樹木 1100 本・岩 250 個
 デバフ段階は 25%（速度低下）/ 75%（スタミナ 2 倍消費）/ 85%（継続ダメージ）。
 
 気温による上昇は √|気温| に比例し、終盤の -31°C でも急激には増えない。焚き火は終盤でも必ず暖まれる強さ。
-Player の装備（防寒着・長靴）の切り替えと懐中電灯の点灯は Phase 6 が担う。
-
 詳細は [docs/gameplay-systems.md](gameplay-systems.md) Section 2。
 
 ## Phase 6: インベントリ・アイテム
 
 8 スロット（雪玉はスタック 10）。アイテム 9 種：Snowball / Flashlight / Lighter / Wood /
 BodyArmor / ColdArmor / Boots / Shovel / SnowballMaker。
-E キーで取得、F キーで使用・装備トグル。
+E キーで小屋の中身を取得、1〜8 でスロット選択、F キーで使用・装備トグル、L キーでアイテム名の日英切替。
+装備の効果（速度・被ダメージ・悴み・掘削・雪玉の獲得量・懐中電灯）は F を押した瞬間に反映される。
+小屋の中身は位置から決まる抽選（1〜2 個）で、中身がある間だけ緑のビーコンが立つ。
+
+詳細は [docs/gameplay-systems.md](gameplay-systems.md) Section 4。
+検証用シーンは `Assets/_Project/Scenes/Sandbox_Items.unity`。
 
 ## Phase 7: AI Bot
 

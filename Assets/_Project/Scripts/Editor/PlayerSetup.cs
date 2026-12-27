@@ -101,6 +101,12 @@ namespace SnowballBattleRoyale.EditorTools
                 PlayerCold cold = root.AddComponent<PlayerCold>();
                 ColdHud coldHud = root.AddComponent<ColdHud>();
                 MeltZoneEmitter meltEmitter = root.AddComponent<MeltZoneEmitter>();
+                InventoryHolder inventory = root.AddComponent<InventoryHolder>();
+                PlayerItems playerItems = root.AddComponent<PlayerItems>();
+                PlayerInteractor interactor = root.AddComponent<PlayerInteractor>();
+                Flashlight flashlight = root.AddComponent<Flashlight>();
+                CampfirePlacer campfirePlacer = root.AddComponent<CampfirePlacer>();
+                InventoryHud inventoryHud = root.AddComponent<InventoryHud>();
 
                 SetReferences(input, ("_actions", actions));
                 SetReferences(movement, ("_statsConfig", stats), ("_input", input));
@@ -149,8 +155,47 @@ namespace SnowballBattleRoyale.EditorTools
                     ("_digger", digger));
                 SetReferences(coldHud, ("_cold", cold), ("_movement", movement));
 
-                // The Phase 6 flashlight switches this on; until then it stays idle.
+                // The flashlight switches this on while lit.
                 SetReferences(meltEmitter, ("_zonePrefab", meltZone), ("_aim", cameraGo.transform));
+
+                var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalogSO>(ItemSetup.CatalogPath);
+                if (catalog == null)
+                {
+                    throw new System.InvalidOperationException("Item catalog missing; run ItemSetup.BuildItemAssets first.");
+                }
+
+                // Snowballs now live in the inventory's snowball slot.
+                SetReferences(inventory, ("_catalog", catalog));
+                SetReferences(carrier, ("_settings", snowballSettings), ("_inventory", inventory), ("_snowballItem", catalog.Get<SnowballItemSO>()));
+
+                var lightObject = new GameObject("FlashlightBeam");
+                lightObject.transform.SetParent(cameraGo.transform, false);
+                lightObject.transform.localPosition = new Vector3(0.15f, -0.15f, 0.2f);
+                Light beam = lightObject.AddComponent<Light>();
+                beam.type = LightType.Spot;
+                beam.range = 22f;
+                beam.spotAngle = 38f;
+                beam.innerSpotAngle = 20f;
+                beam.intensity = 8f;
+                beam.color = new Color(1f, 0.96f, 0.85f);
+                beam.shadows = LightShadows.None;
+                beam.enabled = false;
+
+                SetReferences(flashlight, ("_holder", inventory), ("_light", beam), ("_emitter", meltEmitter));
+                SetReferences(interactor, ("_input", input), ("_holder", inventory));
+                SetReferences(
+                    playerItems,
+                    ("_holder", inventory),
+                    ("_input", input),
+                    ("_movement", movement),
+                    ("_look", playerLook),
+                    ("_damageReceiver", damageReceiver),
+                    ("_cold", cold),
+                    ("_digger", digger),
+                    ("_carrier", carrier),
+                    ("_flashlight", flashlight),
+                    ("_campfirePlacer", campfirePlacer));
+                SetReferences(inventoryHud, ("_holder", inventory), ("_interactor", interactor), ("_items", playerItems));
 
                 GameObject saved = PrefabUtility.SaveAsPrefabAsset(root, PlayerPrefabPath);
                 Debug.Log($"[PlayerSetup] Wrote {PlayerPrefabPath}");
